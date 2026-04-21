@@ -14,6 +14,21 @@
 3. 「パッケージ化されていない拡張機能を読み込む」をクリック
 4. このディレクトリ (`hatebu-diff/`) を選択
 
+## 配布用 ZIP
+
+Chrome Web Store にアップロードする ZIP は次です。
+
+- [`dist/hatebu-diff-0.1.0.zip`](/Users/shinji_kitagawa/work/hatebu-diff/dist/hatebu-diff-0.1.0.zip)
+
+含まれるのは拡張本体のみです。
+
+- `manifest.json`
+- `content.js`
+- `popup.html`
+- `popup.js`
+- `styles.css`
+- `icons/`
+
 ## Playwright CLI メモ
 
 このリポジトリには [`/Users/shinji_kitagawa/work/hatebu-diff/.playwright/cli.config.json`](/Users/shinji_kitagawa/work/hatebu-diff/.playwright/cli.config.json) を置いてあり、`playwright-cli` は自動でこれを読み込みます。
@@ -38,9 +53,14 @@ hatebu-diff/
 ├── styles.css       # バッジのスタイル
 ├── popup.html       # ツールバーから開くポップアップ
 ├── popup.js         # ポップアップの統計表示とリセット
-├── make_icons.py    # アイコン生成スクリプト
 └── icons/           # 16 / 48 / 128 px のアイコン
 ```
+
+補助ファイル:
+
+- [`dist/`](/Users/shinji_kitagawa/work/hatebu-diff/dist) Chrome Web Store 提出用 ZIP
+- [`docs/privacy-policy.html`](/Users/shinji_kitagawa/work/hatebu-diff/docs/privacy-policy.html) 公開用プライバシーポリシー
+- [`store-assets/`](/Users/shinji_kitagawa/work/hatebu-diff/store-assets) ストア掲載文、ポリシー原稿、画像素材
 
 ## 動作の仕組み
 
@@ -68,6 +88,17 @@ hatebu-diff/
 
 本ツールは株式会社はてなが提供する公式サービスではありません。
 はてなブックマークの非公式クライアントツールです。
+
+## Chrome Web Store メモ
+
+ストア掲載用の原稿とポリシーは次にあります。
+
+- [`store-assets/listing-ja.md`](/Users/shinji_kitagawa/work/hatebu-diff/store-assets/listing-ja.md)
+- [`store-assets/privacy-policy.md`](/Users/shinji_kitagawa/work/hatebu-diff/store-assets/privacy-policy.md)
+- [`store-assets/privacy-policy.html`](/Users/shinji_kitagawa/work/hatebu-diff/store-assets/privacy-policy.html)
+
+Chrome Web Store の `プライバシー` タブには、ローカルファイルではなく外部公開 URL が必要です。
+GitHub Pages を使う場合は [`docs/privacy-policy.html`](/Users/shinji_kitagawa/work/hatebu-diff/docs/privacy-policy.html) を公開対象にします。
 
 ## ライセンス
 
