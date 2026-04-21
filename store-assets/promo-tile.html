@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>はてブDiff Promo Tile</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f1f5fb;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+          "Yu Gothic UI", sans-serif;
+      }
+
+      .tile {
+        width: 440px;
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 12% 15%, rgba(0, 164, 222, 0.18), transparent 28%),
+          radial-gradient(circle at 85% 18%, rgba(67, 160, 71, 0.16), transparent 26%),
+          linear-gradient(160deg, #fbfdff 0%, #eef4fb 48%, #e8f1fb 100%);
+      }
+
+      .glow {
+        position: absolute;
+        inset: auto auto -48px -36px;
+        width: 220px;
+        height: 220px;
+        border-radius: 999px;
+        background: rgba(229, 57, 53, 0.08);
+        filter: blur(10px);
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        padding: 26px 24px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(141, 159, 191, 0.24);
+        color: #41607b;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #00a4de;
+      }
+
+      h1 {
+        margin: 18px 0 10px;
+        font-size: 42px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: #172233;
+      }
+
+      p {
+        width: 218px;
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #52637b;
+      }
+
+      .card {
+        position: absolute;
+        top: 42px;
+        right: 24px;
+        width: 188px;
+        padding: 16px 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(158, 174, 202, 0.26);
+        box-shadow: 0 18px 42px rgba(44, 63, 92, 0.12);
+      }
+
+      .line {
+        height: 10px;
+        margin-bottom: 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #d8e2f1 0%, #edf3fb 100%);
+      }
+
+      .line.short {
+        width: 72%;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        color: #2083a7;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .badge.new {
+        background: rgba(229, 57, 53, 0.08);
+        border-color: rgba(229, 57, 53, 0.22);
+        color: #b44b48;
+      }
+
+      .badge.up {
+        background: rgba(67, 160, 71, 0.08);
+        border-color: rgba(67, 160, 71, 0.22);
+        color: #417f45;
+      }
+
+      .footer {
+        position: absolute;
+        left: 24px;
+        bottom: 22px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .chip {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(23, 34, 51, 0.06);
+        color: #3c4a61;
+        font-size: 11px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="glow"></div>
+      <div class="content">
+        <div class="eyebrow">Chrome Extension</div>
+        <h1>はてブDiff</h1>
+        <p>前回見た時から増えた記事と users 数の差分を、はてなブックマーク上でそのまま見つけやすくします。</p>
+
+        <div class="card">
+          <div class="line"></div>
+          <div class="line short"></div>
+          <div class="meta">
+            <span>128 users</span>
+            <span class="badge new">NEW</span>
+          </div>
+          <div class="meta">
+            <span>244 users</span>
+            <span class="badge up">+18</span>
+          </div>
+        </div>
+
+        <div class="footer">
+          <span class="chip">ローカル保存のみ</span>
+          <span class="chip">30日で自動失効</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

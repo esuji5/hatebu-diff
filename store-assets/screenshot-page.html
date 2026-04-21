@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>はてブDiff Store Screenshot</title>
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --line: #e5e8f0;
+        --text: #202635;
+        --muted: #5e6a84;
+        --brand: #00a4de;
+        --brand-dark: #00759d;
+        --new-bg: rgba(229, 57, 53, 0.08);
+        --new-border: rgba(229, 57, 53, 0.22);
+        --new-text: #b44b48;
+        --up-bg: rgba(67, 160, 71, 0.08);
+        --up-border: rgba(67, 160, 71, 0.22);
+        --up-text: #417f45;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(0, 164, 222, 0.14), transparent 32%),
+          linear-gradient(180deg, #fbfcff 0%, var(--bg) 100%);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+          "Yu Gothic UI", sans-serif;
+        color: var(--text);
+      }
+
+      .frame {
+        width: 1280px;
+        height: 800px;
+        margin: 0 auto;
+        padding: 32px;
+      }
+
+      .browser {
+        height: 100%;
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--card);
+        box-shadow: 0 24px 80px rgba(28, 39, 62, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 68px;
+        padding: 0 22px;
+        background: linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: #d1d8e6;
+      }
+
+      .address {
+        flex: 1;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid var(--line);
+        color: #526079;
+        font-size: 14px;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 1fr 296px;
+        height: calc(100% - 68px);
+      }
+
+      .feed {
+        padding: 26px 28px;
+        background:
+          linear-gradient(180deg, rgba(0, 164, 222, 0.03), transparent 200px),
+          #fff;
+      }
+
+      .feed-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .feed-header h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+
+      .feed-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .entry {
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .entry:first-of-type {
+        border-top: none;
+      }
+
+      .entry h2 {
+        margin: 0 0 10px;
+        font-size: 24px;
+        line-height: 1.35;
+        font-weight: 700;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--brand-dark);
+        font-size: 15px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .badge.new {
+        background: var(--new-bg);
+        border-color: var(--new-border);
+        color: var(--new-text);
+      }
+
+      .badge.up {
+        background: var(--up-bg);
+        border-color: var(--up-border);
+        color: var(--up-text);
+      }
+
+      .side {
+        padding: 24px 20px;
+        border-left: 1px solid var(--line);
+        background: linear-gradient(180deg, #f9fbff 0%, #f2f6fd 100%);
+      }
+
+      .panel {
+        padding: 18px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 32px rgba(40, 58, 88, 0.08);
+      }
+
+      .panel h3 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .stat:last-child {
+        border-bottom: none;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 14px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(67, 160, 71, 0.12);
+        color: #2f6f34;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .caption {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(0, 164, 222, 0.08);
+        color: #25506b;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="browser">
+        <div class="toolbar">
+          <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="address">https://b.hatena.ne.jp/hotentry/all</div>
+        </div>
+        <div class="content">
+          <main class="feed">
+            <div class="feed-header">
+              <h1>ホットエントリー</h1>
+              <p>前回見た時との差分をその場で確認</p>
+            </div>
+
+            <section class="entry">
+              <h2>新しい検索体験を支える軽量ブラウザ拡張の設計メモ</h2>
+              <div class="meta">
+                <span>128 users</span>
+                <span class="badge new">NEW</span>
+              </div>
+            </section>
+
+            <section class="entry">
+              <h2>定番の UI を見直して読みやすさを上げる小さな工夫</h2>
+              <div class="meta">
+                <span>244 users</span>
+                <span class="badge up">+18</span>
+              </div>
+            </section>
+
+            <section class="entry">
+              <h2>よく使う Web サービスの情報密度を保ったまま視線誘導する方法</h2>
+              <div class="meta">
+                <span>187 users</span>
+                <span class="badge up">+6</span>
+              </div>
+            </section>
+
+            <section class="entry">
+              <h2>毎日流れてくる記事一覧を「また見た」基準で整理する実践例</h2>
+              <div class="meta">
+                <span>96 users</span>
+              </div>
+            </section>
+          </main>
+
+          <aside class="side">
+            <div class="panel">
+              <h3>はてブDiff</h3>
+              <div class="stat">
+                <span>記録中のエントリー</span>
+                <strong>1,284</strong>
+              </div>
+              <div class="stat">
+                <span>最後に記録した時刻</span>
+                <strong>5分前</strong>
+              </div>
+              <div class="pill">視野に入った記事だけ記録</div>
+              <div class="caption">
+                初見記事は <strong>NEW</strong>、users 数が増えた記事は
+                <strong>+N</strong> で表示。記録はローカルだけに保存します。
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

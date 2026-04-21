@@ -1,0 +1,72 @@
+/* はてブDiff バッジのスタイル */
+
+.entrylist-contents-users.hatebu-diff-users-row,
+.hatebu-diff-users-row {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.entrylist-contents-users.hatebu-diff-users-row > a,
+.hatebu-diff-users-row > a {
+  display: inline-flex !important;
+  align-items: baseline;
+  flex: 0 0 auto;
+}
+
+.hatebu-diff-badge {
+  display: inline-block;
+  margin-left: 0;
+  padding: 0 4px;
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.1;
+  border-radius: 3px;
+  vertical-align: middle;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-vivid.hatebu-diff-new {
+  background-color: #e53935;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-vivid.hatebu-diff-up {
+  background-color: #43a047;
+  color: #fff;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-vivid.hatebu-diff-down {
+  background-color: #757575;
+  color: #fff;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-subtle {
+  background: rgba(96, 125, 139, 0.08);
+  border: 1px solid rgba(96, 125, 139, 0.28);
+  color: #52606d;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-subtle.hatebu-diff-new {
+  background: rgba(229, 57, 53, 0.08);
+  border-color: rgba(229, 57, 53, 0.22);
+  color: #b44b48;
+  letter-spacing: 0.04em;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-subtle.hatebu-diff-up {
+  background: rgba(67, 160, 71, 0.08);
+  border-color: rgba(67, 160, 71, 0.22);
+  color: #417f45;
+}
+
+.hatebu-diff-badge.hatebu-diff-style-subtle.hatebu-diff-down {
+  background: rgba(117, 117, 117, 0.08);
+  border-color: rgba(117, 117, 117, 0.22);
+  color: #666;
+}

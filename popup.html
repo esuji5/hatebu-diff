@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>はてブDiff</title>
+    <style>
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 14px 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Hiragino Sans", "Yu Gothic UI", sans-serif;
+        font-size: 13px;
+        color: #222;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .stat:last-of-type {
+        border-bottom: none;
+        margin-bottom: 8px;
+      }
+      .stat .value {
+        color: #555;
+      }
+      .cooldown {
+        margin: 8px 0 12px;
+        padding: 8px 10px;
+        background: #fff9e6;
+        border: 1px solid #f0e0a0;
+        border-radius: 4px;
+        font-size: 11px;
+        color: #665500;
+        line-height: 1.5;
+      }
+      .cooldown.ready {
+        background: #e8f5e9;
+        border-color: #a5d6a7;
+        color: #1b5e20;
+      }
+      .legend {
+        margin: 12px 0;
+        font-size: 11px;
+        color: #666;
+        line-height: 1.7;
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 1px 6px;
+        font-size: 10px;
+        font-weight: 500;
+        border-radius: 3px;
+        border: 1px solid transparent;
+      }
+      .legend.style-vivid .new {
+        background: #e53935;
+        color: #fff;
+      }
+      .legend.style-vivid .up {
+        background: #43a047;
+        color: #fff;
+      }
+      .legend.style-subtle .new {
+        background: rgba(229, 57, 53, 0.08);
+        border-color: rgba(229, 57, 53, 0.22);
+        color: #b44b48;
+      }
+      .legend.style-subtle .up {
+        background: rgba(67, 160, 71, 0.08);
+        border-color: rgba(67, 160, 71, 0.22);
+        color: #417f45;
+      }
+      .control {
+        margin: 10px 0 12px;
+      }
+      .control label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 11px;
+        color: #666;
+      }
+      .control select {
+        width: 100%;
+        padding: 7px 8px;
+        font-size: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: #fff;
+      }
+      .hint {
+        margin-top: 6px;
+        font-size: 10px;
+        color: #888;
+      }
+      button {
+        width: 100%;
+        padding: 8px;
+        font-size: 12px;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-bottom: 6px;
+      }
+      button:hover {
+        background: #ececec;
+      }
+      button.primary {
+        background: #1976d2;
+        color: #fff;
+        border-color: #1565c0;
+      }
+      button.primary:hover {
+        background: #1565c0;
+      }
+      button.danger {
+        color: #b71c1c;
+      }
+      .footer {
+        margin-top: 8px;
+        font-size: 10px;
+        color: #999;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>はてブDiff</h1>
+    <div class="stat">
+      <span>記録中のエントリー</span>
+      <span class="value" id="count">—</span>
+    </div>
+    <div class="stat">
+      <span>最後に記録した時刻</span>
+      <span class="value" id="last">—</span>
+    </div>
+    <div class="cooldown" id="cooldown">—</div>
+    <div class="control">
+      <label for="style">表示スタイル</label>
+      <select id="style">
+        <option value="vivid">はっきり</option>
+        <option value="subtle">おとなしい</option>
+      </select>
+      <div class="hint">切り替えると、開いているはてブタブにすぐ反映します。</div>
+    </div>
+    <div class="legend style-subtle" id="legend">
+      <span class="new">NEW</span>初見のエントリー<br />
+      <span class="up">+N</span>前回からの増加ユーザー数
+    </div>
+    <button id="force" class="primary">見えた記事を今すぐ再記録</button>
+    <button id="reset" class="danger">記録をすべてリセット</button>
+    <div class="footer">30日経過した記録は自動削除</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

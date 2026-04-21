@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "はてブDiff",
+  "version": "0.1.0",
+  "description": "はてなブックマークで、前回訪問からの新着エントリーとユーザー数の増加を可視化します。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "はてブDiff"
+  },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://b.hatena.ne.jp/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://b.hatena.ne.jp/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
