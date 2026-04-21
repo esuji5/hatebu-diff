@@ -1,0 +1,9 @@
+{
+  "browser": {
+    "cdpTimeout": 12000000
+  },
+  "timeouts": {
+    "action": 15000,
+    "navigation": 120000
+  }
+}

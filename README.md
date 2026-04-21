@@ -14,6 +14,16 @@
 3. 「パッケージ化されていない拡張機能を読み込む」をクリック
 4. このディレクトリ (`hatebu-diff/`) を選択
 
+## Playwright CLI メモ
+
+このリポジトリには [`/Users/shinji_kitagawa/work/hatebu-diff/.playwright/cli.config.json`](/Users/shinji_kitagawa/work/hatebu-diff/.playwright/cli.config.json) を置いてあり、`playwright-cli` は自動でこれを読み込みます。
+
+- `browser.cdpTimeout`: `120000` ms
+- `timeouts.action`: `15000` ms
+- `timeouts.navigation`: `120000` ms
+
+`playwright-cli attach --cdp=chrome` のような接続で待ち時間が足りない場合、この設定が使われます。
+
 ## 対象ページ
 
 `https://b.hatena.ne.jp/*` 全般
